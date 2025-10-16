@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI EMPOWER - แจ้งชำระเงิน</title>
+    <style>
+        /* CSS สำหรับความสวยงามและการจัดวาง */
+        body { font-family: 'Tahoma', sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f4f4f4; }
+        .container { max-width: 650px; margin: 30px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        
+        /* 1. หัวข้อหลัก ชื่อเรื่องการอบรม */
+        h1 { color: #004d40; text-align: center; margin-bottom: 20px; }
+        
+        /* 3. แถบนำทางหลัก (<nav>) */
+        nav { background-color: #00796b; padding: 10px 0; text-align: center; }
+        nav a { color: white; text-decoration: none; padding: 10px 15px; margin: 0 5px; border-radius: 5px; transition: background-color 0.3s; font-weight: bold; }
+        nav a:hover { background-color: #004d40; }
+        
+        /* สไตล์สำหรับฟอร์ม (Form) */
+        .pay-form label { 
+            display: block; 
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .pay-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+        #payBtn {
+            background-color: #d84315;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            width: 100%;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        #payBtn:hover { background-color: #bf360c; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">หน้าหลัก</a>
+        <a href="schedule.html">กำหนดการ</a>
+        <a href="registration.html">ลงทะเบียน</a>
+        <a href="payment.html">แจ้งชำระเงิน</a>
+        <a href="contact.html">ติดต่อ</a>
+    </nav>
+    
+    <div class="container">
+        <h1>AI EMPOWER: แบบฟอร์มแจ้งชำระเงิน</h1>
+        <p style="text-align: center; color: #00796b;">
+            กรุณากรอกข้อมูลการโอนเงินและแนบหลักฐานเพื่อยืนยันการลงทะเบียน
+        </p>
+        
+        <main>
+             <form class="pay-form" onsubmit="return false;">
+                 <label>ยอดเงินที่โอน (บาท)
+                   <input type="number" id="amount" min="1" required>
+                 </label>
+                 <label>วัน/เวลาที่โอน
+                   <input type="datetime-local" id="dt" required>
+                 </label>
+                 <label>แนบสลิป
+                   <input type="file" id="slip" accept="image/*" required>
+                 </label>
+                 <button type="button" id="payBtn" onclick="checkPayment()">ยืนยันการแจ้งชำระเงิน</button>
+             </form>
+        </main>
+    </div>
+
+    <script>
+        function checkPayment() {
+            // ใช้ ID 'amount' และ 'payBtn' ตามที่กำหนดในโค้ดใหม่
+            const amountInput = document.getElementById('amount');
+            const confirmButton = document.getElementById('payBtn');
+            
+            // ตรวจสอบว่าช่องยอดเงินมีการกรอกหรือไม่ (และมีค่ามากกว่า 0)
+            if (amountInput.value.trim() === "" || parseFloat(amountInput.value) <= 0) {
+                // ถ้ายังไม่ได้กรอก ให้แสดง alert
+                alert("กรุณาระบุยอดเงินที่โอน");
+            } else {
+                // ถ้ากรอกแล้ว ให้แสดง alert
+                alert("แจ้งชำระเงินสำเร็จ! เจ้าหน้าที่จะตรวจสอบภายใน 24 ชม.");
+                
+                // เปลี่ยนข้อความบนปุ่มเป็น "แจ้งชำระแล้ว"
+                confirmButton.textContent = "แจ้งชำระแล้ว";
+                
+                // (ทางเลือก: ปิดการใช้งานปุ่ม)
+                // confirmButton.disabled = true; 
+            }
+        }
+    </script>
+</body>
+</html>

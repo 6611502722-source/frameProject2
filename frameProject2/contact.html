@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI EMPOWER - ข้อมูลติดต่อ</title>
+    <style>
+        /* CSS สำหรับความสวยงามและการจัดวาง */
+        body { font-family: 'Tahoma', sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f4f4f4; }
+        .container { max-width: 900px; margin: 30px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        
+        /* 1. หัวข้อหลัก ชื่อเรื่องการอบรม */
+        h1 { color: #004d40; text-align: center; margin-bottom: 20px; }
+        
+        /* 3. แถบนำทางหลัก (<nav>) */
+        nav { background-color: #00796b; padding: 10px 0; text-align: center; }
+        nav a { color: white; text-decoration: none; padding: 10px 15px; margin: 0 5px; border-radius: 5px; transition: background-color 0.3s; font-weight: bold; }
+        nav a:hover { background-color: #004d40; }
+        
+        /* 2. แสดงข้อมูลผู้ติดต่อ */
+        .contact-info { margin-top: 20px; font-size: 1.1em; }
+        .contact-info p { margin: 10px 0; border-left: 4px solid #d84315; padding-left: 15px; }
+        .dynamic-time { 
+            margin-top: 30px; 
+            padding: 15px; 
+            background-color: #e0f2f1; 
+            border-radius: 8px; 
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">หน้าหลัก</a>
+        <a href="schedule.html">กำหนดการ</a>
+        <a href="registration.html">ลงทะเบียน</a>
+        <a href="payment.html">แจ้งชำระเงิน</a>
+        <a href="contact.html">ติดต่อ</a>
+    </nav>
+    
+    <div class="container">
+        <h1>AI EMPOWER: ข้อมูลติดต่อสอบถาม</h1>
+        
+        <div class="contact-info">
+            <h2>ติดต่อผู้ประสานงานหลัก</h2>
+            <p><strong>ชื่อ:</strong> พิเชษไชย อาจภักดี</p>
+            <p><strong>เบอร์โทรศัพท์:</strong> 099-123-4567 (โทรภายใน 1705, 2921)</p>
+            <p><strong>อีเมล:</strong> 6611502722@chandra.ac.th</p>
+            <p><strong>หน่วยงาน:</strong> สำนักวิทยบริการและเทคโนโลยีสารสนเทศ</p>
+        </div>
+
+        <div class="dynamic-time">
+            <p><strong>สถานะเซิร์ฟเวอร์:</strong> ออนไลน์</p>
+            <p id="current-time">กำลังโหลดเวลาปัจจุบัน...</p>
+        </div>
+        
+    </div>
+
+    <script>
+        function displayCurrentTime() {
+            // ใช้ new Date().toLocaleString() เพื่อดึงเวลาปัจจุบันของเครื่องผู้ใช้
+            const now = new Date();
+            // กำหนดรูปแบบให้เป็นภาษาไทย เพื่อให้แสดงผลเป็นมิตรกับผู้ใช้
+            const timeString = now.toLocaleString('th-TH', { 
+                dateStyle: 'full', 
+                timeStyle: 'medium' 
+            });
+            
+            // แสดงผลเวลาปัจจุบันในย่อหน้า เพื่อให้ผู้ใช้เห็นว่าหน้านี้มีการท างานแบบ Dynamic
+            const timeElement = document.getElementById('current-time');
+            if (timeElement) {
+                 timeElement.textContent = "เวลาปัจจุบันของเครื่องผู้ใช้: " + timeString;
+            }
+        }
+
+        // เรียกฟังก์ชันเมื่อโหลดหน้าเว็บ
+        displayCurrentTime();
+        
+        // (ทางเลือก: ตั้งเวลาให้รีเฟรชทุกวินาทีเพื่อให้เวลาเดินได้)
+        // setInterval(displayCurrentTime, 1000); 
+    </script>
+</body>
+</html>
